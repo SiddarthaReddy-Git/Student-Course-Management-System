@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Course</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>Add New Course</h1>
+
+    <!-- Form bound to Course object -->
+    <form th:action="@{/courses/add}" th:object="${course}" method="post">
+
+        <label for="title">Course Title:</label>
+        <input type="text" id="title" th:field="*{title}" required />
+        <br/><br/>
+
+        <label for="description">Description:</label>
+        <input type="text" id="description" th:field="*{description}" />
+        <br/><br/>
+
+        <button type="submit">Save Course</button>
+    </form>
+
+    <br/>
+    <a th:href="@{/courses}">Back to Courses List</a>
+</body>
+</html>
